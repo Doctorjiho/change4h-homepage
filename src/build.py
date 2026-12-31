@@ -15,7 +15,7 @@ png_h = lambda f: struct.unpack('>I', (SRC/'img'/f).read_bytes()[20:24])[0]
 LH, FH = png_h('logo.png'), png_h('logo-white.png')
 
 def ld(o): return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False).replace('</', '<\\/') + '</script>'
-U = lambda p: f'{DOMAIN}/' + ('' if p == 'index.html' else p)
+U = lambda p: f'{DOMAIN}/' + ('' if p == 'index.html' else p.removesuffix('.html'))
 PERSON = {"@type":"Person","name":"박지호","jobTitle":"행복한변화연구소 소장","alumniOf":["서울벤처대학원대학교","중앙대학교","서울대학교"],"knowsAbout":["생성형 AI 기업교육","AI 전환(AX)","HRD","조직문화","변화관리"]}
 ORG = {"@context":"https://schema.org","@type":"ProfessionalService","name":"행복한변화연구소","alternateName":["행복한 변화연구소","행복한 변화 연구소"],"foundingDate":"2012","founder":PERSON,"email":MAIL,"areaServed":"KR","description":"기업·공공기관 생성형 AI 교육, AX 프로젝트, HRD·조직문화 교육과 컨설팅, 논문·출간 코칭"}
 if DOMAIN: ORG["url"] = DOMAIN + '/'; ORG["image"] = DOMAIN + '/img/og.png'; ORG["logo"] = DOMAIN + '/img/logo.png'
@@ -49,7 +49,7 @@ def page(name, title, desc, body, extra=(), index=True, img='og.png', cur=None, 
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="img/logo.png" width="760" height="{LH}" alt="행복한변화연구소"></a>
-<button id="menu" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+<a class="ask" href="contact.html#form">문의</a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
 <nav id="nav" aria-label="주 메뉴"><ul>{nav}<li><a class="go" href="contact.html"{" aria-current=page" if name=='contact.html' else ""} style="color:#fff">일정·문의</a></li></ul></nav></div></header>
 <main id="main">
 {body}
@@ -57,7 +57,6 @@ def page(name, title, desc, body, extra=(), index=True, img='og.png', cur=None, 
 <footer><div class="wrap"><div><img class="flogo" src="img/logo-white.png" width="560" height="{FH}" alt="행복한변화연구소"><p>소장 박지호 · 전국 출강</p><p class="copy">© 2012–2027 행복한변화연구소</p></div>
 <div><a href="mailto:{MAIL}">{MAIL}</a></div>
 <div><a href="contact.html">일정 확인과 문의</a><br><a href="privacy.html">개인정보처리방침</a></div></div></footer>
-<nav class="dock" aria-label="빠른 연락"><a href="programs.html">교육과정</a><a href="contact.html#schedule">일정 보기</a><a href="contact.html#form">문의하기</a></nav>
 <script src="config.js"></script><script src="js/app.js"></script>
 </body>
 </html>
