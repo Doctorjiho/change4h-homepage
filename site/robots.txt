@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://change4h.com/sitemap.xml

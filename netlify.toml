@@ -1,0 +1,4 @@
+# 완성된 홈페이지(site 폴더)를 그대로 올립니다. 따로 만드는 과정은 없습니다.
+[build]
+  publish = "site"
+  command = ""
