@@ -96,6 +96,18 @@ if (cal) {
   }
 }
 
+/* 품의서용 요약 */
+const sum = $('#sum');
+if (sum) {
+  const c = $('#copysum'), p = $('#print'); c.hidden = p.hidden = false;
+  p.addEventListener('click', () => window.print());
+  c.addEventListener('click', async () => {
+    const t = $$('div', sum).map(d => d.children[0].textContent + ': ' + d.children[1].textContent).join('\n') + '\n' + location.href.split(/[?#]/)[0];
+    try { await navigator.clipboard.writeText(t); $('#sumsay').textContent = '복사했습니다. 품의서에 붙여 넣으세요.'; }
+    catch (e) { getSelection().selectAllChildren(sum); $('#sumsay').textContent = '요약을 선택해 두었습니다. Ctrl+C를 눌러 복사해 주세요.'; }
+  });
+}
+
 /* 문의 */
 const form = $('#ask');
 if (form) {
@@ -103,7 +115,9 @@ if (form) {
   const f = id => $('#f-' + id);
   if (q.get('date') && /^\d{4}-\d\d-\d\d$/.test(q.get('date'))) { picked = q.get('date'); f('date').value = say(picked); const [y, m] = picked.split('-'); ym = Math.min(last, Math.max(first, y * 12 + +m - 1)); draw(); }
   if (q.get('course')) [...f('course').options].forEach(o => { if (o.dataset.id === q.get('course')) o.selected = true; });
-  if (!S.endpoint) send.textContent = '메일로 문의 보내기';
+  // 실제 홈페이지 주소에서만 온라인 접수를 씁니다. 미리보기에서는 메일로 보냅니다.
+  const online = S.endpoint || /(^|\.)change4h\.com$|\.netlify\.app$/.test(location.hostname);
+  if (!online) send.textContent = '메일로 문의 보내기';
   const body = v => ['이름: ' + v.name, '소속: ' + v.org, '이메일: ' + v.email, '연락처: ' + (v.tel || '-'), '관심 분야: ' + v.course, '희망일: ' + (v.date || '-'), '인원·시간: ' + (v.size || '-'), '', v.text].join('\n');
   const show = (t, bad) => { msg.textContent = t; msg.className = 'full' + (bad ? ' bad' : ''); };
   const byMail = (v, lead) => {
@@ -118,12 +132,13 @@ if (form) {
     const wrong = [['name', !v.name, '이름을 적어 주세요.'], ['org', !v.org, '소속을 적어 주세요.'], ['email', !/^\S+@\S+\.\S+$/.test(v.email), '회신받을 이메일 주소를 확인해 주세요.'], ['text', !v.text, '문의 내용을 적어 주세요.'], ['ok', !f('ok').checked, '개인정보 수집·이용에 동의해 주세요.']];
     wrong.forEach(w => f(w[0]).setAttribute('aria-invalid', w[1]));
     const w = wrong.find(x => x[1]); if (w) { show(w[2], true); f(w[0]).focus(); return; }
-    if (!S.endpoint) { byMail(v, '메일 앱에 문의 내용을 채워 두었습니다. 보내기를 눌러야 접수됩니다.'); return; }
+    if (!online) { byMail(v, '메일 앱에 문의 내용을 채워 두었습니다. 보내기를 눌러야 접수됩니다.'); return; }
     const label = send.textContent; send.disabled = true; send.textContent = '보내는 중';
     try {
       const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000);
-      const r = await fetch(S.endpoint, { method: 'POST', body: JSON.stringify(v), signal: stop.signal }).then(x => x.json()); clearTimeout(t);
-      if (!r.ok) throw 0;
+      const r = S.endpoint ? await fetch(S.endpoint, { method: 'POST', body: JSON.stringify(v), signal: stop.signal }).then(x => x.json())
+        : await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString(), signal: stop.signal });
+      clearTimeout(t); if (!r.ok) throw 0;
       form.reset(); picked = ''; draw(); $('#picked').textContent = ''; show('문의가 접수되었습니다. 남겨 주신 이메일로 회신드리겠습니다.');
     } catch (err) { byMail(v, '지금은 바로 접수하지 못해 메일로 보내실 수 있게 준비했습니다.'); }
     send.disabled = false; send.textContent = label;

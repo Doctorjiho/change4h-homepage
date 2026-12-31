@@ -9,6 +9,7 @@ MAIL = 'again516@naver.com'; DATE = '2026-12-31'
 NAV = [('programs.html','교육과정'),('results.html','교육 실적'),('insights.html','2027 변화'),('posts.html','현장 글'),('coaching.html','논문·출간 코칭'),('about.html','소장 소개')]
 from content import *
 from posts import SERIES, POSTS
+from details import DETAILS
 import struct
 png_h = lambda f: struct.unpack('>I', (SRC/'img'/f).read_bytes()[20:24])[0]
 LH, FH = png_h('logo.png'), png_h('logo-white.png')
@@ -78,6 +79,21 @@ def daily():
     e = html.escape; F = {'p':'p','h':'h4','q':'blockquote','l':'p'}
     def one(x): return ('<div class="tb"><table>' + ''.join('<tr>'+''.join(f'<td>{e(c)}</td>' for c in r)+'</tr>' for r in x[1]) + '</table></div>') if x[0]=='t' else f'<{F[x[0]]}>{e(x[1])}</{F[x[0]]}>'
     return ''.join(f'<details class="day" data-who="{p["s"]}"><summary><span class="tag">{SERIES[p["s"]][0]}</span> <time datetime="{p["d"]}">{kd(p["d"])}</time><b>{e(p["t"])}</b></summary><div>{"".join(map(one,p["x"]))}</div></details>' for p in json.loads((SRC/'daily.json').read_text(encoding='utf-8')))
+def course(c):
+    d = DETAILS[c['id']]; x = d['ex']; p = next(p for p in POSTS if p['slug'] == d['post'][0]); t = 0; rows = ''
+    for m, a, o in d['plan']:
+        rows += f'<tr><th scope="row">{t//60}:{t%60:02d}~{(t+m)//60}:{(t+m)%60:02d}</th><td>{a}<span class="out">남는 것: {o}</span></td><td>{o}</td></tr>'; t += m
+    outs = ', '.join(o for _, _, o in d['plan'])
+    doc = [('과정명', c['t']), ('교육 목적', d['goal']), ('대상', c['for']), ('교육 시간', c['h']), ('주요 내용', c['c']), ('교육 결과물', c['o']), ('완료 확인', d['check']), ('교육 후 적용', d['after']), ('강사', '박지호 (행복한변화연구소 소장, 경영학 박사, 경기대학교 AI·컴퓨터공학부 산학협력 겸직교수)')]
+    ask = f'contact.html?course={c["id"]}#form'
+    body = f'''<section class="page"><div class="wrap"><a class="ser" href="programs.html">교육과정</a><h1>{c['t']}</h1><p class="lead">{d['lead']}</p><p class="by">{c['for']} · {c['h']}</p><div class="btns"><a class="btn" href="{ask}">이 과정 문의하기</a><a class="btn line" href="#summary">품의서용 요약 보기</a></div></div></section>
+<section class="band"><div class="wrap two"><div><h2>이런 때 필요합니다</h2></div><ul class="when">{''.join(f'<li>{w}</li>' for w in d['when'])}</ul></div></section>
+<section class="band tint"><div class="wrap"><h2>{d['hours']} 과정 시간표</h2><p class="lead">쉬는 시간과 점심시간을 뺀 교육 시간 기준의 예시입니다. 직무와 수준에 맞춰 실습과 시간 배분을 바꿉니다.</p><table class="time plan"><thead><tr><th scope="col">시간</th><th scope="col">하는 일</th><th scope="col">남는 것</th></tr></thead><tbody>{rows}</tbody></table><p class="lead">{d['other']}</p></div></section>
+<section class="band"><div class="wrap two"><div><h2>{x['h']}</h2><p class="lead">{x['p']}</p><p class="small" style="margin-top:14px">교육용 가상 사례입니다.</p></div><div><table class="say2 ex"><thead><tr>{''.join(f'<th scope="col">{h}</th>' for h in x['head'])}</tr></thead><tbody>{''.join(f'<tr><th scope="row">{q[0]}</th><td>{q[1]}</td><td>{q[2]}</td></tr>' for q in x['rows'])}</tbody></table><p>{x['end']}</p></div></div></section>
+<section class="band tint" id="summary"><div class="wrap two"><div><h2>품의서에 옮겨 쓸 요약</h2><p class="lead">내부 검토에 필요한 항목만 모았습니다. 그대로 복사하거나 인쇄해 쓰셔도 됩니다.</p><div class="btns"><button class="btn" type="button" id="copysum" hidden>요약 복사하기</button><button class="btn line" type="button" id="print" hidden>이 과정 인쇄하기</button></div><p class="small" id="sumsay" role="status" style="margin-top:12px"></p></div><dl class="sum" id="sum">{''.join(f'<div><dt>{a}</dt><dd>{v}</dd></div>' for a, v in doc)}</dl></div></section>
+<section class="band"><div class="wrap two"><div><h2>교육 전에 확인할 것</h2><p class="lead">아직 정하지 않은 항목은 비워 두고 문의하셔도 됩니다.</p></div><div class="rows"><div><h3>참여할 사람</h3><p>직무와 직급, 인원, AI를 써 본 정도</p></div><div><h3>쓸 수 있는 환경</h3><p>회사에서 허용한 AI 도구와 계정, 노트북, 인터넷 접속 제한</p></div><div><h3>실습 자료</h3><p>기본은 가상 자료입니다. 회사 자료는 사용 허락을 받은 범위에서만 씁니다.</p></div><div><h3>바꾸고 싶은 업무</h3><p>시간이 많이 들거나 자주 틀리는 업무 한두 가지</p></div></div></div></section>
+<section class="band tint"><div class="wrap two"><div><h2>함께 읽을 글</h2></div><div><h3><a class="tl" href="{p['slug']}.html">{p['t']}</a></h3><p class="lead" style="margin-top:10px">{p['d']}</p><a class="more" href="programs.html">다른 교육과정 보기</a></div></div></section>'''
+    page(d['slug']+'.html', d['title'] + ' | 행복한변화연구소', d['desc'], body + CTA.replace('contact.html#form', ask), [{"@context":"https://schema.org","@type":"Course","name":c['t'],"description":d['desc'],"url":U(d['slug']+'.html'),"inLanguage":"ko","teaches":c['c'],"audience":{"@type":"Audience","audienceType":c['for']},"provider":{"@type":"Organization","name":"행복한변화연구소","url":DOMAIN+'/'}}], cur='programs.html', img=d['slug']+'.jpg')
 EXT = ' target="_blank" rel="noopener"'
 def posts():
     who = {**PERSON, "url": U('about.html')}; pub = {"@type":"Organization","name":"행복한변화연구소","url":U('index.html'),"logo":{"@type":"ImageObject","url":U('img/logo.png')}}
@@ -117,13 +133,14 @@ def build():
       HOME.replace('{{POSTS}}', items(POSTS[:2],'h3')).replace('{{HIST}}', hist()).replace('{{FAQ}}', faq()) + CTA,
       [{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}])
 
-    cs = ''.join(f'''<article class="course" id="{c['id']}" data-who="{c['who']}"><div><h2>{c['t']}</h2><p class="lead">{c['q']}</p><div class="btns"><a class="btn line" href="contact.html?course={c['id']}#form">이 과정 문의하기</a></div></div>
+    cs = ''.join(f'''<article class="course" id="{c['id']}" data-who="{c['who']}"><div><h2>{c['t']}</h2><p class="lead">{c['q']}</p><div class="btns"><a class="btn line" href="{DETAILS[c['id']]['slug']}.html">시간표와 실습 보기</a></div></div>
 <dl><div><dt>추천 대상과 시간</dt><dd>{c['for']} · {c['h']}</dd></div><div><dt>핵심 내용</dt><dd>{c['c']}</dd></div><div class="out"><dt>교육이 끝나면 남는 것</dt><dd>{c['o']}</dd></div></dl></article>''' for c in COURSES)
     page('programs.html', '생성형 AI 교육과정 | 행복한변화연구소',
       '전 직원 AI 업무활용, 중간관리자 AI, 데이터 분석·엑셀, 업무 자동화·AX 프로젝트, HR·HRD, 조직문화, 영업·마케팅 교육과정의 대상·시간·산출물을 안내합니다.',
       head('업무에서 출발하는 교육과정','대표 과정 일곱 가지입니다. 어느 과정이든 조직의 업종, 직무, 보안 기준에 맞춰 실습 과제를 바꿔 진행합니다.') + PROGRAMS.replace('{{COURSES}}', cs) + CTA,
-      [{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"item":{"@type":"Course","name":c['t'],"description":c['c'],"provider":{"@type":"Organization","name":"행복한변화연구소"}}} for i,c in enumerate(COURSES)]}])
+      [{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"item":{"@type":"Course","url":U(DETAILS[c['id']]['slug']+'.html'),"name":c['t'],"description":c['c'],"provider":{"@type":"Organization","name":"행복한변화연구소"}}} for i,c in enumerate(COURSES)]}])
 
+    for c in COURSES: course(c)
     cl = ''.join(f'<div><dt>{a} <span>{len(b.split(", "))}</span></dt><dd>{b}</dd></div>' for a,b in CLIENTS)
     ca = ''.join(f'<article class="case"><h3><span class="tag">{a}</span>{b}</h3><dl><div><dt>과제</dt><dd>{c}</dd></div><div><dt>한 일</dt><dd>{d}</dd></div><div><dt>남은 것</dt><dd>{e}</dd></div></dl></article>' for a,b,c,d,e in CASES)
     page('results.html', '기업·공공기관 AI 교육 실적과 사례 | 행복한변화연구소',
@@ -154,6 +171,6 @@ def build():
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\n' + (f'Sitemap: {DOMAIN}/sitemap.xml\n' if DOMAIN else ''))
     if DOMAIN:
         mods = {p['slug']+'.html': p['mod'] for p in POSTS}
-        ps = ['index.html','programs.html','results.html','insights.html','posts.html','coaching.html','about.html','contact.html','privacy.html', *mods]
+        ps = ['index.html','programs.html',*(d['slug']+'.html' for d in DETAILS.values()),'results.html','insights.html','posts.html','coaching.html','about.html','contact.html','privacy.html', *mods]
         (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{U(p)}</loc><lastmod>{mods.get(p, DATE)}</lastmod></url>' for p in ps)+'</urlset>\n')
 build()

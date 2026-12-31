@@ -3,7 +3,7 @@
 COURSES = [
  dict(id='staff', who='staff public', t='전 직원 생성형 AI 업무활용', q='처음 쓰는 직원도, 이미 쓰는 직원도 자기 업무에 맞는 사용법을 찾습니다.', **{'for':'사무·현장 직원 전체'}, h='4시간 또는 8시간',
   c='업무에 맞는 질문 구성, 보고서와 메일 초안, 회의 정리와 자료 요약, 사실·수치·출처·보안 검토', o='내 업무 프롬프트 카드, 보고서 초안, AI 결과 검토 체크리스트'),
- dict(id='manager', who='manager public', t='중간관리자 AI 활용역량', q='팀에 AI를 어디까지 맡길지 기준을 세워야 하는 관리자를 위한 과정입니다.', **{'for':'팀장, 파트장, 예비 관리자'}, h='12시간 또는 16시간',
+ dict(id='manager', who='manager public', t='중간관리자 AI 활용역량', q='팀에 AI를 어디까지 맡길지 기준을 세워야 하는 관리자를 위한 과정입니다.', **{'for':'팀장, 파트장, 예비 관리자'}, h='8시간, 12시간, 16시간',
   c='부서 업무 진단, AI에 맡길 일과 사람이 판단할 일 구분, 팀원 결과물 검토, 현황 관리와 의사결정 자료 작성', o='업무자료 진단표, 부서 AI 활용기준표, 부서 적용계획'),
  dict(id='data', who='staff manager public', t='현황관리·데이터 분석·엑셀', q='흩어진 엑셀 파일을 모으고, AI가 계산한 숫자가 맞는지 확인하는 방법까지 익힙니다.', **{'for':'생산·품질·영업·지원 부서 실무자'}, h='8시간, 12시간, 16시간',
   c='Power Query로 데이터 정리, 피벗 교차검증, AI와 함께 만드는 VBA, 차트와 현황 보고', o='자동 집계 파일, 오류 점검표, 관리 지표와 차트'),
@@ -11,9 +11,9 @@ COURSES = [
   c='과제 선정과 정의, AI·규칙·사람의 역할 나누기, 핵심 기능 먼저 만들기, 예외 상황 시험, 업무용 웹앱 제작', o='과제 정의서, 동작하는 자동화 결과물 또는 웹앱, 운영 점검표'),
  dict(id='hr', who='hr', t='HR·HRD 업무혁신', q='인사와 교육 업무의 언어를 아는 강사가 HR 실무 자료로 진행합니다.', **{'for':'인사·교육 담당자'}, h='2시간(세미나), 4시간(워크숍), 8시간(실무)',
   c='직무기술서와 역량모델 작성, 교육 요구 분석과 과정 설계, 경력개발계획(CDP), 평가 문항과 설문 분석', o='직무기술서 초안, 역량모델, 교육과정 설계안'),
- dict(id='culture', who='manager hr public', t='조직문화와 변화관리', q='AI를 도입했지만 일하는 방식은 그대로인 조직에 맞는 과정입니다.', **{'for':'경영진, 리더, 조직문화 담당자'}, h='4시간(특강), 8시간(워크숍)',
+ dict(id='culture', who='manager hr public', t='조직문화와 변화관리', q='AI를 도입했지만 일하는 방식은 그대로인 조직에 맞는 과정입니다.', **{'for':'경영진, 리더, 조직문화 담당자'}, h='4시간, 8시간(워크숍)',
   c='조직문화 진단, AI 시대 리더의 역할, 변화 저항 다루기, 실행 과제와 정착 점검', o='우리 조직 진단 결과, 실행 과제, 90일 점검 계획'),
- dict(id='sales', who='staff', t='영업·마케팅 AI 활용', q='고객의 말을 읽고, 제안의 근거를 찾고, 다음 행동을 정합니다.', **{'for':'영업, 마케팅, 고객서비스 담당자'}, h='6시간 또는 8시간',
+ dict(id='sales', who='staff', t='영업·마케팅 AI 활용', q='고객의 말을 읽고, 제안의 근거를 찾고, 다음 행동을 정합니다.', **{'for':'영업, 마케팅, 고객서비스 담당자'}, h='4시간, 6시간, 8시간',
   c='고객·시장 조사, 고객의 소리(VOC) 분석, 제안서와 콘텐츠 초안, 상담 대응 시나리오', o='고객 분석표, 제안서 초안, 고객 대응 프롬프트'),
 ]
 HIST = [
@@ -58,9 +58,10 @@ TRENDS = [
  ('AI 기본법, 활용 기준이 필요한 때','AI 기본법이 2026년 1월 22일 시행되었습니다. 과태료에는 유예기간이 있지만 AI 사업자의 고지·표시 의무는 이미 시행 중입니다. AI를 업무에 쓰기만 하는 회사도 고객에게 AI 결과물을 제공한다면 해당 여부를 살펴보는 것이 좋습니다.','사내 AI 사용 범위, 입력하면 안 되는 자료, 결과 검토 책임자를 한 장으로 정리하세요. 법 적용 여부는 전문가와 확인하시기 바랍니다.','<a href="https://www.kim-yoon.com/insights/360">AI 기본법 해설(법률 자료)</a>, <a href="https://datalaw.kr/posts/ai-basic-law-business-duties/">사업자 의무 정리</a>'),
  ('정부의 AI 훈련 투자도 확대','고용노동부는 2027년 예산안에서 K-디지털 트레이닝 예산을 5,213억 원에서 6,089억 원으로, AI 훈련 인원을 1만 명에서 2만 명으로 늘리는 계획을 내놓았습니다. 정부안 기준이며 확정 예산은 다를 수 있습니다.','재직자 대상 지원은 별도 사업인 경우가 많습니다. 연초 공고 일정을 미리 확인해 두세요.','<a href="https://www.mt.co.kr/economy/2026/09/01/2026090109532447465">머니투데이(2026.9.1)</a>'),
 ]
+from details import DETAILS
 def pick(i, title, q):
     c = next(c for c in COURSES if c['id']==i)
-    return f'<div><h3>{q}</h3><div><p>{title}</p><a class="pick" href="programs.html#{i}">{c["t"]} 보기</a></div></div>'
+    return f'<div><h3>{q}</h3><div><p>{title}</p><a class="pick" href="{DETAILS[i]["slug"]}.html">{c["t"]} 보기</a></div></div>'
 HOME = f'''<section class="hero"><div class="wrap"><div class="say"><h1>AI 교육이 끝난 <span style="white-space:nowrap">다음 날,</span> 업무가 달라지도록</h1>
 <p class="lead">업종과 직무의 실제 과제로 실습합니다. 참가자는 자기 업무에 바로 쓸 결과물을 들고 돌아갑니다.</p>
 <div class="btns"><a class="btn" href="contact.html#form">교육 문의하기</a><a class="btn line" href="contact.html#schedule">가능한 날짜 보기</a></div></div>
@@ -75,7 +76,7 @@ HOME = f'''<section class="hero"><div class="wrap"><div class="say"><h1>AI 교�
 <section class="band tint"><div class="wrap"><h2>AI가 할 일과 사람이 판단할 일을 나눕니다</h2><p class="lead">모든 과정에서 지키는 원칙입니다. AI는 초안과 정리를 맡고, 사실과 책임은 사람이 확인합니다.</p>
 <ol class="lanes"><li class="man"><i>사람</i><b>업무를 고릅니다</b><p>사전에 업무와 활용 수준을 확인하고, 효과가 큰 과제를 정합니다.</p></li><li class="ai"><i>AI와 함께</i><b>초안을 만듭니다</b><p>업종에 맞춘 자료로 분석, 문서, 자동화 결과물을 만듭니다.</p></li><li class="man"><i>사람</i><b>검토하고 결정합니다</b><p>사실, 수치, 출처, 누락, 보안을 점검하고 최종 판단합니다.</p></li><li class="ai"><i>AI와 함께</i><b>업무에 정착시킵니다</b><p>잘된 방법을 프롬프트와 점검표로 남겨 동료와 함께 씁니다.</p></li></ol></div></section>
 <section class="band"><div class="wrap two"><div><h2>대표 교육과정</h2><p class="lead">시간과 난이도, 실습 과제는 조직에 맞게 바꿉니다.</p><a class="more" href="programs.html">교육과정 모두 보기</a></div><div class="rows">
-{''.join(f'<div><h3>{c["t"]}<span class="meta">{c["h"]}</span></h3><div><p>{c["o"]}</p><a class="pick" href="programs.html#{c["id"]}">자세히 보기</a></div></div>' for c in COURSES[:5])}
+{''.join(f'<div><h3>{c["t"]}<span class="meta">{c["h"]}</span></h3><div><p>{c["o"]}</p><a class="pick" href="{DETAILS[c["id"]]["slug"]}.html">시간표와 실습 보기</a></div></div>' for c in COURSES[:5])}
 </div></div></section>
 <section class="band tint"><div class="wrap"><h2>한 번의 강의로 끝나지 않은 고객들</h2><p class="lead">두 해 이상 교육이나 컨설팅을 함께한 고객을 업종별로 묶었습니다. 점은 진행한 해를 뜻합니다.</p>{{{{HIST}}}}<a class="more" href="results.html">사례와 업종별 고객 보기</a></div></section>
 <section class="band"><div class="wrap"><h2>교육 현장에서 나온 질문에 답합니다</h2><div style="margin-top:36px">{{{{POSTS}}}}</div><a class="more" href="posts.html">현장 글 모두 보기</a></div></section>
@@ -107,7 +108,7 @@ ABOUT = f'''<section class="hero"><div class="wrap"><div class="say"><h1>교육�
 <section class="band tint" id="books"><div class="wrap two"><div><h2>저서</h2><p class="lead">조직문화, 현장 교육, 취업, 책 쓰기를 다룹니다. 제목을 누르면 서점으로 이동합니다.</p></div><div class="rows books">{books()}</div></div></section>'''
 CONTACT = '''<section class="page"><div class="wrap"><h1>일정 확인과 문의</h1><p class="lead">달력에서 희망일을 고르면 문의서에 자동으로 들어갑니다. 급한 일정은 문의 내용에 적어 주세요.</p><div class="contact"><a href="mailto:again516@naver.com">again516@naver.com</a></div></div></section>
 <section class="band"><div class="wrap book"><div id="schedule"><h2>가능한 날짜</h2><p class="lead" style="margin-bottom:24px">빈 날짜는 문의할 수 있는 날이며, 회신으로 서로 확인한 뒤 확정됩니다.</p><div class="cal" id="cal"><p>달력을 보려면 자바스크립트를 켜 주세요. 메일로도 일정을 확인하실 수 있습니다.</p></div><p id="picked" class="small" role="status" style="margin-top:12px"></p></div>
-<div id="form"><h2>문의하기</h2><p class="lead" style="margin-bottom:24px">별표가 있는 항목만 적으셔도 됩니다.</p><form id="ask" novalidate>
+<div id="form"><h2>문의하기</h2><p class="lead" style="margin-bottom:24px">별표가 있는 항목만 적으셔도 됩니다.</p><form id="ask" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="web" novalidate><input type="hidden" name="form-name" value="inquiry"><input type="hidden" name="subject" value="[홈페이지 문의] 새 문의가 접수되었습니다">
 <label>이름 *<input id="f-name" name="name" autocomplete="name" required maxlength="50"></label><label>회사·기관 *<input id="f-org" name="org" autocomplete="organization" placeholder="개인이면 ‘개인’" required maxlength="100"></label>
 <label>이메일 *<input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120"></label><label>연락처<input id="f-tel" name="tel" type="tel" autocomplete="tel" maxlength="40"></label>
 <label class="full">관심 분야<select id="f-course" name="course"><option>아직 정하지 않았습니다</option>{{OPTS}}<option data-id="thesis">박사 논문 코칭</option><option data-id="book">집필·출간 코칭</option><option>컨설팅·기타</option></select></label>
@@ -121,8 +122,8 @@ PRIVACY = '''<section class="band prose"><div class="wrap"><h1>개인정보처�
 <h2>수집하는 항목과 목적</h2><ul><li>필수: 이름, 회사·기관, 이메일, 문의 내용</li><li>선택: 연락처, 희망일, 인원·시간</li><li>목적: 교육·코칭 문의 확인, 회신, 일정 협의와 견적 안내</li></ul>
 <h2>보유 기간</h2><p>문의를 받은 날부터 1년간 보관한 뒤 삭제합니다. 계약으로 이어진 경우에는 관련 법령에서 정한 기간 동안 보관합니다.</p>
 <h2>제3자 제공</h2><p>받은 정보를 다른 곳에 제공하지 않습니다. 법령에 따른 요청이 있는 경우는 예외입니다.</p>
-<h2>처리에 이용하는 서비스</h2><ul><li>Google(Apps Script, Gmail): 온라인 문의 전송. 전송 시점에 Google의 국외 서버를 거칠 수 있으며, 문의자가 입력한 항목이 암호화된 통신으로 전송됩니다.</li><li>네이버 메일: 문의 메일 수신과 보관</li></ul><p>국외 처리를 원하지 않으시면 again516@naver.com으로 직접 메일을 보내 주세요.</p>
-<h2>파기 방법</h2><p>보유 기간이 끝나면 메일함과 휴지통에서 삭제해 복구할 수 없게 합니다.</p>
+<h2>처리에 이용하는 서비스</h2><ul><li>Netlify, Inc.(미국): 홈페이지 운영과 온라인 문의 접수. ‘문의 보내기’를 누르는 시점에 입력한 항목이 암호화된 통신으로 미국 서버에 전송되어 보관됩니다.</li><li>네이버 메일: 문의 메일 수신과 보관</li></ul><p>국외 처리를 원하지 않으시면 again516@naver.com으로 직접 메일을 보내 주세요.</p>
+<h2>파기 방법</h2><p>보유 기간이 끝나면 문의 접수함, 메일함과 휴지통에서 삭제해 복구할 수 없게 합니다.</p>
 <h2>정보주체의 권리</h2><p>언제든지 본인의 정보를 열람, 정정, 삭제하거나 처리 정지를 요청할 수 있습니다. 아래 연락처로 알려 주시면 지체 없이 처리합니다.</p>
 <h2>안전성 확보와 쿠키</h2><p>문의 메일은 담당자만 확인하며 계정에 접근 제한을 적용합니다. 이 홈페이지는 방문자를 추적하는 쿠키를 사용하지 않습니다.</p>
 <h2>개인정보 보호책임자</h2><p>박지호 소장 · again516@naver.com</p>
