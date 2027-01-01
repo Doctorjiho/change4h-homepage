@@ -42,6 +42,7 @@ def page(name, title, desc, body, extra=(), index=True, img='og.png', cur=None, 
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ab9c91">
 <link rel="icon" href="img/favicon.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="naver-site-verification" content="b1b7f53b2c3c0dd99e4b3bd8d23fb0deb8cea7d8">
 <link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css"><link rel="alternate" type="application/rss+xml" title="행복한변화연구소 현장 글" href="rss.xml">
 {''.join(map(ld, lds))}
