@@ -168,6 +168,7 @@ def build():
     page('privacy.html','개인정보처리방침 | 행복한변화연구소','행복한변화연구소 홈페이지의 교육 문의 접수 과정에서 수집하는 개인정보 항목과 이용 목적, 보유 기간을 안내합니다.', PRIVACY)
     page('404.html','페이지를 찾을 수 없습니다 | 행복한변화연구소','요청하신 페이지를 찾을 수 없습니다.', '<section class="band"><div class="wrap"><h1>찾으시는 페이지가 없습니다</h1><p class="lead">주소가 바뀌었거나 잘못 입력되었습니다.</p><div class="btns"><a class="btn" href="index.html">홈으로 가기</a></div></div></section>', index=False)
     posts()
+    g = 'google24675477199e5ea3.html'; (OUT/g).write_text(f'google-site-verification: {g}')   # 구글 소유확인 파일. 지우지 않습니다.
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\n' + (f'Sitemap: {DOMAIN}/sitemap.xml\n' if DOMAIN else ''))
     if DOMAIN:
         mods = {p['slug']+'.html': p['mod'] for p in POSTS}
