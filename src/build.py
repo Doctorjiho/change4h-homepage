@@ -55,7 +55,7 @@ def page(name, title, desc, body, extra=(), index=True, img='og.png', cur=None, 
 <main id="main">
 {body}
 </main>
-<footer><div class="wrap"><div><img class="flogo" src="img/logo-white.png" width="560" height="{FH}" alt="행복한변화연구소"><p>소장 박지호 · 전국 출강</p><p class="copy">© 2012–2027 행복한변화연구소</p></div>
+<footer><div class="wrap"><div><img class="flogo" src="img/logo-white.png" width="560" height="{FH}" alt="행복한변화연구소"><p class="copy">© 2012–2027 행복한변화연구소</p></div>
 <div><a href="mailto:{MAIL}">{MAIL}</a></div>
 <div><a href="contact.html">일정 확인과 문의</a><br><a href="privacy.html">개인정보처리방침</a></div></div></footer>
 <script src="config.js"></script><script src="js/app.js"></script>
